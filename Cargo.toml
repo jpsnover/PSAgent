@@ -1,0 +1,63 @@
+[package]
+name = "psagent"
+version = "0.5.0"
+edition = "2021"
+description = "psa invoker and psagentd broker for warm PowerShell workers"
+
+[lib]
+name = "psagent"
+path = "src/lib.rs"
+
+[[bin]]
+name = "psa"
+path = "src/bin/psa/main.rs"
+
+# Test-only SSH server (loopback, one key). Not part of the product.
+[[bin]]
+name = "psa-test-sshd"
+path = "src/bin/psa_test_sshd.rs"
+required-features = ["ssh"]
+
+[[bin]]
+name = "psagentd"
+path = "src/bin/psagentd.rs"
+
+[features]
+# The embedded SSH client (and the test SSH server). Without it psa reaches other
+# machines only through the system ssh client, and the build needs no C compiler.
+default = ["ssh"]
+ssh = ["dep:russh", "dep:tokio"]
+
+[dependencies]
+getrandom = "0.3"
+interprocess = "2"
+russh = { version = "0.65", default-features = false, features = ["ring"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "net", "io-util", "sync", "time", "process", "macros"], optional = true }
+
+[target.'cfg(windows)'.dependencies]
+widestring = "1"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Environment",
+    "Win32_System_Services",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,16 @@
+@{
+    # A locked-down endpoint for read-only diagnosis: no language, four commands.
+    # Register it with:
+    #   Register-PSAgentEndpoint -Name diagnostics -SessionConfigurationFile .\diagnostics.pssc
+    SchemaVersion  = '2.0.0.0'
+    GUID           = '3d0f2c1a-7b6e-4c58-9a0d-1e5f8b2a6c47'
+    Author         = 'psagent examples'
+    Description    = 'Read-only diagnostics for agents'
+
+    # Start from nothing visible, and allow commands only: no variables,
+    # expressions, script blocks or native programs.
+    SessionType    = 'RestrictedRemoteServer'
+    LanguageMode   = 'NoLanguage'
+
+    VisibleCmdlets = 'Get-Date', 'Get-Process', 'Get-Service', 'Get-Uptime'
+}

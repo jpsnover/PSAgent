@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="1070" viewBox="0 0 1430 1070" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#B9B9AD"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2B7BDB"/>
+    </marker>
+    <style>
+      .frame { fill: #ECECEA; stroke: #C9C9BF; stroke-width: 2; }
+      .box   { fill: #ECECEA; stroke: #C9C9BF; stroke-width: 2; }
+      .group { fill: none; stroke: #C9C9BF; stroke-width: 2; }
+      .work  { fill: #D6DFEA; stroke: #2B7BDB; stroke-width: 3; }
+      .rs    { fill: #F5F8FC; stroke: #2B7BDB; stroke-width: 1.5; }
+      .warm  { fill: none; stroke: #2B7BDB; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .line  { fill: none; stroke: #C9C9BF; stroke-width: 2; marker-end: url(#grey); }
+      .dash  { fill: none; stroke: #C9C9BF; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#grey); }
+      .direct{ fill: none; stroke: #2B7BDB; stroke-width: 3; marker-start: url(#blue); marker-end: url(#blue); }
+      .title { font-size: 25px; font-weight: 700; fill: #111; }
+      .head  { font-size: 21px; font-weight: 700; fill: #111; }
+      .name  { font-size: 21px; font-weight: 700; fill: #111; }
+      .sub   { font-size: 19px; fill: #555; }
+      .in    { font-size: 17px; fill: #444; }
+      .rsn   { font-size: 16px; font-weight: 700; fill: #111; }
+      .rss   { font-size: 16px; fill: #555; }
+      .label { font-size: 18px; fill: #555; }
+      .small { font-size: 15px; fill: #555; }
+      .step  { font-size: 18px; font-weight: 700; fill: #111; }
+      .note  { font-size: 17px; fill: #555; }
+    </style>
+  </defs>
+
+  <rect width="1430" height="1070" fill="#FFFFFF"/>
+  <text x="42" y="58" class="title">The broker authorizes and starts the worker; session data reaches the worker without it</text>
+
+  <!-- Caller's machine -->
+  <rect x="40" y="100" width="300" height="380" rx="14" class="frame"/>
+  <text x="70" y="142" class="head">Agent harness</text>
+
+  <rect x="70" y="170" width="240" height="90" rx="12" class="box"/>
+  <text x="92" y="207" class="name">psa</text>
+  <text x="92" y="236" class="sub">one call, then exits</text>
+
+  <rect x="70" y="330" width="240" height="120" rx="12" class="box"/>
+  <text x="92" y="367" class="name">psa mux</text>
+  <text x="92" y="396" class="sub">resident, one per user</text>
+  <text x="92" y="424" class="sub">keeps channels open</text>
+
+  <path d="M190 260 V330" class="line"/>
+  <text x="204" y="301" class="label">request</text>
+
+  <!-- Host -->
+  <rect x="480" y="100" width="910" height="875" rx="14" class="frame"/>
+  <text x="510" y="142" class="head">Host: this machine or another</text>
+
+  <rect x="510" y="170" width="290" height="90" rx="12" class="box"/>
+  <text x="532" y="207" class="name">sshd</text>
+  <text x="532" y="236" class="sub">authenticates the caller</text>
+
+  <rect x="950" y="170" width="410" height="90" rx="12" class="box"/>
+  <text x="972" y="207" class="name">psa stub</text>
+  <text x="972" y="236" class="sub">subsystem, runs as caller</text>
+
+  <path d="M800 215 H950" class="line"/>
+  <text x="875" y="203" class="label" text-anchor="middle">stdio</text>
+
+  <!-- Brokers -->
+  <rect x="510" y="385" width="320" height="550" rx="14" class="group"/>
+  <text x="530" y="420" class="name">psagentd broker</text>
+  <text x="530" y="446" class="in">checks the endpoint's access list</text>
+
+  <rect x="525" y="465" width="290" height="150" rx="12" class="box"/>
+  <text x="543" y="500" class="step">Per user</text>
+  <text x="543" y="528" class="in">asked first</text>
+  <text x="543" y="552" class="in">endpoints that run as the caller</text>
+  <text x="543" y="576" class="in">starts the worker as itself</text>
+
+  <rect x="525" y="750" width="290" height="150" rx="12" class="box"/>
+  <text x="543" y="785" class="step">System service (LocalSystem)</text>
+  <text x="543" y="813" class="in">endpoints with a run-as identity</text>
+  <text x="543" y="837" class="in">gets a token for that identity,</text>
+  <text x="543" y="861" class="in">starts the worker with it</text>
+
+  <!-- Worker: as the caller -->
+  <rect x="950" y="400" width="410" height="265" rx="12" class="work"/>
+  <text x="972" y="438" class="name">Worker (pwsh): as the caller</text>
+  <text x="972" y="465" class="in">one per endpoint and caller</text>
+
+  <rect x="968" y="484" width="118" height="70" rx="8" class="rs"/>
+  <text x="1027" y="513" class="rsn" text-anchor="middle">session a</text>
+  <text x="1027" y="537" class="rss" text-anchor="middle">runspace</text>
+  <rect x="1098" y="484" width="118" height="70" rx="8" class="rs"/>
+  <text x="1157" y="513" class="rsn" text-anchor="middle">session b</text>
+  <text x="1157" y="537" class="rss" text-anchor="middle">runspace</text>
+  <rect x="1228" y="484" width="118" height="70" rx="8" class="warm"/>
+  <text x="1287" y="513" class="rsn" text-anchor="middle">warm</text>
+  <text x="1287" y="537" class="rss" text-anchor="middle">runspace</text>
+
+  <text x="972" y="586" class="in">A named session keeps its runspace and state.</text>
+  <text x="972" y="610" class="in">Requests on a session run in order; sessions</text>
+  <text x="972" y="634" class="in">run side by side. New sessions take a warm one.</text>
+
+  <!-- Worker: run-as -->
+  <rect x="950" y="700" width="410" height="250" rx="12" class="work"/>
+  <text x="972" y="738" class="name">Worker (pwsh): run-as identity</text>
+  <text x="972" y="765" class="in">LocalService or NetworkService, a virtual</text>
+  <text x="972" y="789" class="in">account of the endpoint's own, or a named user</text>
+
+  <rect x="968" y="806" width="118" height="70" rx="8" class="rs"/>
+  <text x="1027" y="835" class="rsn" text-anchor="middle">session a</text>
+  <text x="1027" y="859" class="rss" text-anchor="middle">runspace</text>
+  <rect x="1098" y="806" width="118" height="70" rx="8" class="rs"/>
+  <text x="1157" y="835" class="rsn" text-anchor="middle">session b</text>
+  <text x="1157" y="859" class="rss" text-anchor="middle">runspace</text>
+  <rect x="1228" y="806" width="118" height="70" rx="8" class="warm"/>
+  <text x="1287" y="835" class="rsn" text-anchor="middle">warm</text>
+  <text x="1287" y="859" class="rss" text-anchor="middle">runspace</text>
+
+  <text x="972" y="908" class="in">Each runspace is built from the endpoint's</text>
+  <text x="972" y="932" class="in">session configuration: commands only.</text>
+
+  <!-- Remote: mux to sshd -->
+  <path d="M310 360 H410 V215 H510" class="line"/>
+  <text x="410" y="200" class="label" text-anchor="middle">SSH</text>
+
+  <!-- Local: mux straight to the broker -->
+  <path d="M310 420 H410 V530 H510" class="line"/>
+  <text x="410" y="558" class="label" text-anchor="middle">local socket</text>
+
+  <!-- 1: stub to broker -->
+  <path d="M1020 260 V325 H670 V385" class="line"/>
+  <text x="845" y="313" class="label" text-anchor="middle"><tspan class="step">1</tspan> connect, name endpoint</text>
+
+  <!-- 2: each broker starts its worker; the worker connects back -->
+  <path d="M815 505 H950" class="line"/>
+  <text x="882" y="493" class="label" text-anchor="middle"><tspan class="step">2</tspan> start</text>
+  <path d="M950 585 H815" class="dash"/>
+  <text x="891" y="607" class="small" text-anchor="middle">control channel</text>
+
+  <path d="M815 795 H950" class="line"/>
+  <text x="882" y="783" class="label" text-anchor="middle"><tspan class="step">2</tspan> start as</text>
+  <path d="M950 870 H815" class="dash"/>
+  <text x="891" y="892" class="small" text-anchor="middle">control channel</text>
+
+  <!-- 3: direct channel, to whichever worker serves the endpoint -->
+  <path d="M1250 264 V396" class="direct"/>
+  <text x="1234" y="340" class="step" text-anchor="end">3 direct channel</text>
+  <path d="M1364 215 H1376 V825 H1364" class="direct"/>
+
+  <text x="42" y="1010" class="note">Local calls skip sshd and the stub: the mux connects to the broker itself and holds its end of the direct channel.</text>
+  <text x="42" y="1038" class="note">As built: runs on Windows only. Elsewhere there is no direct channel or run-as yet, and the broker relays session data.</text>
+</svg>

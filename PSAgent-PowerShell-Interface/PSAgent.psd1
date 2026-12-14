@@ -9,7 +9,8 @@
     FunctionsToExport    = @(
         'Register-PSAgentEndpoint', 'Unregister-PSAgentEndpoint', 'Get-PSAgentEndpoint',
         'Test-PSAgentEndpoint', 'Get-PSAgentDataDirectory', 'Get-PSAgentSystemDirectory',
-        'Install-PSAgentService', 'Uninstall-PSAgentService'
+        'Install-PSAgentService', 'Uninstall-PSAgentService',
+        'Invoke-PSA', 'Get-PSASession', 'Remove-PSASession', 'Get-PSAStatus'
     )
     CmdletsToExport      = @()
     VariablesToExport    = @()

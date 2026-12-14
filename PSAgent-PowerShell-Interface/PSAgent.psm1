@@ -515,4 +515,5 @@ function Uninstall-PSAgentService {
     }
 }
 
-Export-ModuleMember -Function Register-PSAgentEndpoint, Unregister-PSAgentEndpoint, Get-PSAgentEndpoint, Test-PSAgentEndpoint, Get-PSAgentDataDirectory, Get-PSAgentSystemDirectory, Install-PSAgentService, Uninstall-PSAgentService
+. (Join-Path $PSScriptRoot 'Invoker.ps1')
+Export-ModuleMember -Function Register-PSAgentEndpoint, Unregister-PSAgentEndpoint, Get-PSAgentEndpoint, Test-PSAgentEndpoint, Get-PSAgentDataDirectory, Get-PSAgentSystemDirectory, Install-PSAgentService, Uninstall-PSAgentService, Invoke-PSA, Get-PSASession, Remove-PSASession, Get-PSAStatus
